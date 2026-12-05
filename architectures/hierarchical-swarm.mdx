@@ -81,7 +81,7 @@ print(result)
 
 ## Order structure
 
-The default director returns its orders through a function call that matches `OrderBatch`. The schemas live in `swarms.schemas.hs_schemas`:
+The default director returns its orders through a function call that matches `OrderBatch`. The schemas live in `swarms.schemas.hs_schemas`. An order carries `agent_name` and `task`, plus two optional fields the director can set: `depends_on` lists the agent names whose output the order needs, and the order then waits for those agents before it runs (without it, dependencies are read from the task text); `expected_output` is a short description of a finished result, shown to the worker together with the task.
 
 ```python
 from typing import List
