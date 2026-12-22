@@ -455,6 +455,14 @@ swarms models --info claude-sonnet-4-6
 
 If you mistype the model name in `--info`, the CLI suggests the closest matches.
 
+The command exits with status 1 when `--provider` names no known provider, `--search` matches nothing, or `--info` is given an unknown model, so scripts can check for a model:
+
+```bash
+if swarms models --info gpt-4o > /dev/null; then
+  echo "gpt-4o is available"
+fi
+```
+
 ---
 
 ### tips
