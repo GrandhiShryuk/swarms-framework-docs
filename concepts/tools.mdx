@@ -66,6 +66,8 @@ sequenceDiagram
 6. **Result Integration**: Tool output is added to conversation context
 7. **Response Generation**: LLM uses tool results to generate final response
 
+Before the call, each argument is converted to the type its parameter declares, so a tool can take a Pydantic model, a list of models or a `date`. When a value doesn't fit, for example a model with a missing field, the tool isn't called and the LLM gets an error that names the argument. A value is passed on unchanged when it is null, or when its parameter has no type hint or a type Pydantic can't validate.
+
 Inside an `Agent`, this cycle is run by [`ToolManager`](/api/tool-manager), available as `agent.tool_manager`. It builds the schemas, executes each tool call, retries failures, and records results in the conversation.
 
 ## Creating Tools
