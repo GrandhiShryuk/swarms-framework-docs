@@ -203,10 +203,10 @@ Compression can run when all of these are true:
 
 - Compression is on: `context_compression=True`, or left at `None` with `max_loops="auto"`
 - `context_length` is set to a non-zero value
-- The history's token count, from `short_memory.count_history_tokens()`, is greater than or equal to `threshold * context_length`
+- The history's token count, from `short_memory.count_history_tokens()`, has reached `threshold * context_length`, or `context_length` minus `max_tokens` and the tool schemas if that is lower
 - The agent is at a check point: the top of each loop iteration with an integer `max_loops`, or the top of each subtask iteration with `max_loops="auto"`
 
-The default threshold is `0.9`, so compression starts when the active prompt reaches about 90% of the context window.
+The default threshold is `0.9`, so compression starts when the history reaches 90% of the context window, or earlier to leave room for the reply. With the default `context_length` of 128,000 and `max_tokens` of 16,384, that is 111,616 tokens, less the tool schemas. If `max_tokens` and the tool schemas take more than half of the window, only the threshold is used. Lower `max_tokens` in that case so that requests fit.
 
 <Note>
   `context_length` defaults to 128,000. Pass `None` and `__init__` resolves it to the model's own input limit (or `16000` as a fallback), so compression always has a real denominator to measure against. Pass a number to match a larger or smaller window.
