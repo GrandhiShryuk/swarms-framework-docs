@@ -105,8 +105,10 @@ parsing prose gives a typed payload, separates the *decision* (score)
 from the *content* (message), and gives the model a low-friction way to
 abstain by returning an empty string.
 
-`_ensure_respond_tool` auto-injects this schema into any agent missing it,
-gated by the `auto_equip` constructor flag (default `True`):
+At the start of each `run`, `_ensure_respond_tool` injects this schema into any
+agent missing it, gated by the `auto_equip` constructor flag (default `True`).
+When the run ends, `_remove_chat_tools` takes it back, so the agent keeps only
+its own tools. In outline:
 
 ```python
 def _ensure_respond_tool(self) -> None:

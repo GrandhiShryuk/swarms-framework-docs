@@ -81,7 +81,7 @@ result = chat.run("Should we prioritize AI development or AI regulation?")
 print(result)
 ```
 
-`auto_equip=True` (the default) injects the `respond` tool into each agent, so you do not need to add `tools_list_dictionary=[RESPOND_TOOL]` yourself.
+`auto_equip=True` (the default) gives each agent the `respond` tool for the length of the run, so you do not need to add `tools_list_dictionary=[RESPOND_TOOL]` yourself.
 
 ## Shaping the Conversation
 
@@ -151,7 +151,7 @@ quick = GroupChat(agents=[proponent, opponent], max_loops=6)
 </ParamField>
 
 <ParamField path="auto_equip" type="bool" default="True">
-  Auto-inject the `respond` tool, and `call_agent` when `agent_calls=True`, into agents that lack them.
+  Auto-inject the `respond` tool, and `call_agent` when `agent_calls=True`, into agents that lack them. The tools are added when `run` starts and removed when it ends, so an agent leaves the chat with the tools it came in with.
 </ParamField>
 
 <ParamField path="verbose" type="bool" default="False">

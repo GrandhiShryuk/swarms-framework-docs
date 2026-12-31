@@ -86,7 +86,7 @@ GroupChat(
 </ParamField>
 
 <ParamField path="auto_equip" type="bool" default="True">
-  When `True` (default), the `RESPOND_TOOL` schema, and `CALL_AGENT_TOOL` when `agent_calls=True`, is automatically injected into any agent that does not already carry it, and that agent's LLM client is rebuilt so it can make the tool call. Set to `False` only if you equip every agent with the tools yourself.
+  When `True` (default), the `RESPOND_TOOL` schema, and `CALL_AGENT_TOOL` when `agent_calls=True`, is added at the start of each `run` to any agent that does not already carry it. When the run ends, even with an error, the added tools are removed and the agent gets its own LLM client back. Tools you added yourself stay. Set to `False` only if you equip every agent with the tools yourself.
 </ParamField>
 
 <ParamField path="channel" type="CommsChannel" default="None">
@@ -267,7 +267,7 @@ result = chat.run("Should we adopt AI for medical diagnosis?")
 print(result)
 ```
 
-`auto_equip=True` injects the `respond` tool into each agent automatically, so you do not need to pass `tools_list_dictionary=[RESPOND_TOOL]` yourself.
+`auto_equip=True` gives each agent the `respond` tool for the length of the run, so you do not need to pass `tools_list_dictionary=[RESPOND_TOOL]` yourself.
 
 ### A more selective room
 
