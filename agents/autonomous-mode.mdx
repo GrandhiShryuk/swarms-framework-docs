@@ -52,11 +52,11 @@ print(summary)
 </ParamField>
 
 <ParamField path="permission_handler" type="Optional[Callable[[str, Dict[str, Any]], str]]" default="None">
-  Called before each built-in tool runs with `(tool_name, arguments)`. Return `"allow"` to execute, or `"deny"` (or a reason string) to feed a denial back to the model.
+  Called before each built-in tool runs with `(tool_name, arguments)`. Return `"allow"` to execute, or `"deny"` (or a reason string) to feed a denial back to the model. If the handler raises, the tool is not run and the model gets the error as that call's result.
 </ParamField>
 
 <ParamField path="hooks" type="Optional[Dict[str, Callable]]" default="None">
-  Lifecycle hooks: `pre_tool_use(name, args) -> Optional[dict]` to inspect or rewrite arguments, and `post_tool_use(name, args, result) -> Optional[str]` to append extra output (such as linter diagnostics).
+  Lifecycle hooks: `pre_tool_use(name, args) -> Optional[dict]` to inspect or rewrite arguments, and `post_tool_use(name, args, result) -> Optional[str]` to append extra output (such as linter diagnostics). If `pre_tool_use` raises, the tool is not run and the model gets the error. If `post_tool_use` raises, the tool's result is kept with a warning added. The turn's other calls are not affected.
 </ParamField>
 
 <ParamField path="event_callback" type="Optional[Callable[[AgentEvent], None]]" default="None">
